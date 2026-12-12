@@ -1,0 +1,30 @@
+code 
+#define sensorPin A0
+#define relayPin 7
+
+int moistureValue;
+int threshold = 500;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH);
+}
+
+void loop() {
+  moistureValue = analogRead(sensorPin);
+
+  Serial.print("Moisture Value: ");
+  Serial.println(moistureValue);
+
+  if (moistureValue > threshold) {
+    digitalWrite(relayPin, LOW);
+    Serial.println("Pump ON");
+  }
+  else {
+    digitalWrite(relayPin, HIGH);
+    Serial.println("Pump OFF");
+  }
+
+  delay(1000);
+}
